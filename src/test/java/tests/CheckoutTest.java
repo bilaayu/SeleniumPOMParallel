@@ -9,7 +9,6 @@ public class CheckoutTest extends BaseTest {
 
     @Test
     public void successCheckout() {
-// pages use thread-local driver from BaseTest
         LoginPage login = new LoginPage(getDriver());
         ProductsPage products = new ProductsPage(getDriver());
         CartPage cart = new CartPage(getDriver());
@@ -17,7 +16,6 @@ public class CheckoutTest extends BaseTest {
         CheckoutOverviewPage overview = new CheckoutOverviewPage(getDriver());
         CompletePage complete = new CompletePage(getDriver());
 
-// flow
         login.open();
         login.login("standard_user", "secret_sauce");
 
@@ -26,8 +24,6 @@ public class CheckoutTest extends BaseTest {
 
         cart.clickCheckout();
 
-// fill info
-// NOTE: if sendKeys fails on your environment, replace with JS-based value set as shown previously
         info.fillInformation("Nabila", "Ayu", "12345");
         info.clickContinue();
 

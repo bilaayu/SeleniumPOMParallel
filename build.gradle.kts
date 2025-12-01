@@ -2,12 +2,8 @@ plugins {
     java
 }
 
-group = "org.example"
+group = "com.bilaayu"
 version = "1.0-SNAPSHOT"
-
-repositories {
-    mavenCentral()
-}
 
 java {
     toolchain {
@@ -15,24 +11,21 @@ java {
     }
 }
 
+repositories {
+    mavenCentral()
+}
+
 dependencies {
-// Selenium
-    testImplementation("org.seleniumhq.selenium:selenium-java:4.19.1")
+    // Selenium WebDriver
+    implementation("org.seleniumhq.selenium:selenium-java:4.19.1")
 
-// WebDriverManager
-    testImplementation("io.github.bonigarcia:webdrivermanager:5.7.0")
+    // TestNG
+    testImplementation("org.testng:testng:7.7.1")
 
-// TestNG
-    testImplementation("org.testng:testng:7.8.1")
-
-// Optional: simple logger to avoid SLF4J warnings
-    testImplementation("org.slf4j:slf4j-simple:2.0.7")
+    // WebDriverManager (otomatis handle driver Chrome/Firefox)
+    implementation("io.github.bonigarcia:webdrivermanager:5.5.3")
 }
 
 tasks.test {
     useTestNG()
-// point to testng suite file
-    useTestNG {
-        suites("src/test/resources/testng.xml")
-    }
 }
