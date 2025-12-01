@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SauceDemoSuite" parallel="tests" thread-count="2">
+    <!-- run the same test twice in parallel to demonstrate parallel execution -->
+    <test name="CheckoutTest-1">
+        <classes>
+            <class name="saucedemo.tests.CheckoutTest" />
+        </classes>
+    </test>
+    <test name="CheckoutTest-2">
+        <classes>
+            <class name="saucedemo.tests.CheckoutTest" />
+        </classes>
+    </test>
+</suite>
